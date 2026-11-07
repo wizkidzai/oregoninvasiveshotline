@@ -16,6 +16,10 @@
                         {% getcontent 'headline' %}
                         <div id="headline-buttons">
                             <a class="btn btn-warning" href="{% url 'reports-create' %}">Report Now</a>
+                            <a class="btn btn-pyinsect" href="https://wizkidzai.github.io/pyinsect/" target="_blank" rel="noreferrer">
+                                <img src="{% static 'img/pyinsect-logo.svg' %}" alt="" width="20" height="20">
+                                Enter Pyinsect
+                            </a>
                             <a class="btn btn-success" href="{% url 'reports-list' %}">Search Reports</a>
                             <a id="headline-buttons-info" class="btn btn-primary" href="#">
                                 About the Hotline <span class="arrow">&#8595;</span>
