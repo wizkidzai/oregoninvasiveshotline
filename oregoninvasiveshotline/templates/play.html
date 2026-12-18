@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Play Innvadex | Oregon Invasives Hotline{% endblock %}
+
+{% block content %}
+<div class="mb-3">
+    <h1 class="h3">Play Innvadex</h1>
+    <p class="mb-2">
+        Learn to spot invasive bugs with Innvadex, a free game from the
+        <a href="https://wizkidzai.github.io/pyinsect/" target="_blank" rel="noreferrer">Pyinsect</a> app.
+        Catch invasive bugs, battle Oregon's forests, and earn badges.
+        If you find a real invasive bug, <a href="{% url 'reports-create' %}">report it here</a>.
+    </p>
+    <a href="https://wizkidzai.github.io/pyinsect/#game" target="_blank" rel="noreferrer" class="small">Open the game in a new tab</a>
+</div>
+{% comment %} The game runs on the Pyinsect website. "allow" lets its camera and location work after the player says yes. {% endcomment %}
+<iframe
+    src="https://wizkidzai.github.io/pyinsect/#game"
+    title="Innvadex game from Pyinsect"
+    allow="camera; geolocation; fullscreen"
+    loading="lazy"
+    class="w-100 border rounded mb-4"
+    style="height: 85vh; min-height: 560px;"></iframe>
+{% endblock %}
