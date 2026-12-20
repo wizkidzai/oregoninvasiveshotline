@@ -38,7 +38,7 @@ urlpatterns = [
     re_path(r'^home/search.*$', lambda request: redirect('reports-list')),
 
     path('', HomeView.as_view(), name='home'),
-    # Play the Pyinsect Innvadex game inside the hotline site
+    # Play the Innvadex game inside the hotline site
     path('play/', TemplateView.as_view(template_name='play.html'), name='play'),
 
     path('admin/', admin.site.urls),

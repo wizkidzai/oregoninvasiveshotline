@@ -540,24 +540,3 @@ blockquote {
   max-height: 100%;
   height: auto;
 }
-
-/* "Enter Pyinsect": opens the Pyinsect insect-identifying app in a new tab */
-.btn-pyinsect {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #fff;
-    background-color: #2f6b45;
-    border-color: #2f6b45;
-}
-
-.btn-pyinsect:hover,
-.btn-pyinsect:focus {
-    color: #fff;
-    background-color: #24553a;
-    border-color: #24553a;
-}
-
-.btn-pyinsect img {
-    border-radius: 4px;
-}

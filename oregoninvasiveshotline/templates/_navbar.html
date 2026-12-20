@@ -41,13 +41,6 @@
                 {% endif %}
                 {% endwith %}
             </li>
-            {% comment %} Pyinsect: a free app that identifies insects from a photo (made by the Wiz Kidz team) {% endcomment %}
-            <li class="nav-item ms-lg-2">
-                <a class="btn btn-pyinsect" href="https://wizkidzai.github.io/pyinsect/" target="_blank" rel="noreferrer">
-                    <img src="{% static 'img/pyinsect-logo.svg' %}" alt="" width="20" height="20">
-                    Enter Pyinsect
-                </a>
-            </li>
         </ul>
         <ul class="navbar-nav">
             {% if user.is_authenticated %}
