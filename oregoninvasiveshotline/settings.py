@@ -44,6 +44,7 @@ env = environ.Env(
     SECURE_PROXY_SSL_HEADER=(str, ''),
     GOOGLE_API_KEY=(str, ''),
     GOOGLE_MAP_ID=(str, ''),
+    PYINSECT_MODEL_URL=(str, 'https://wizkidzai.github.io/pyinsect/model/'),
     GOOGLE_ANALYTICS_TRACKING_ID=(str, ''),
     SENTRY_DSN=(str, ''),
     SENTRY_ENVIRONMENT=(str, ''),
@@ -302,6 +303,15 @@ if DEBUG:
         vite_dev_http_origin,
         vite_dev_ws_origin,  # For HMR websocket.
     ])
+
+# Folder URL the browser downloads the Pyinsect AI models from.
+PYINSECT_MODEL_URL = str(env('PYINSECT_MODEL_URL')).rstrip('/') + '/'
+# Only the Pyinsect page may run WebAssembly, download the AI models, and search OpenStreetMap.
+PYINSECT_CSP = {
+    **SECURE_CSP,
+    "script-src": [*SECURE_CSP["script-src"], CSP.WASM_UNSAFE_EVAL],
+    "connect-src": [*SECURE_CSP["connect-src"], PYINSECT_MODEL_URL, "https://nominatim.openstreetmap.org"],
+}
 
 if not DEBUG:
     SECURE_SSL_REDIRECT = True

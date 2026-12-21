@@ -1,7 +1,8 @@
 import { APIProvider } from "@vis.gl/react-google-maps";
+import type { ComponentType } from "react";
 import Field from "../../forms/field";
 import { REPORT_LONG_TEXT_MAX_LENGTH } from "../limits";
-import LocationMap from "../locationMap";
+import LocationMap, { type LocationMapProps } from "../locationMap";
 import type { WizardStepProps } from "../types";
 
 const defaultCenter = { lat: 44, lng: -120.578333 };
@@ -15,6 +16,8 @@ interface StepThreeProps extends WizardStepProps {
 	googleApiKey?: string;
 	/** Google Map ID for advanced marker support. */
 	googleMapId?: string;
+	/** Map to show instead of Google Maps. */
+	customMap?: ComponentType<LocationMapProps>;
 }
 
 /** Step 3: Location details and map pin. */
@@ -24,6 +27,7 @@ export default function StepThree({
 	hasImages,
 	googleApiKey,
 	googleMapId,
+	customMap: CustomMap,
 }: StepThreeProps) {
 	const locationError = form.invalid("latitude")
 		? form.errors.latitude
@@ -34,22 +38,26 @@ export default function StepThree({
 	const marker: google.maps.LatLngLiteral | null =
 		Number.isNaN(lat) || Number.isNaN(lng) ? null : { lat, lng };
 
+	const mapProps: LocationMapProps = {
+		defaultCenter,
+		exifLocation: hasImages ? exifLocation : undefined,
+		mapId: googleMapId,
+		marker,
+		onLocationChange: (next) => {
+			form.setData("latitude", String(next.lat));
+			form.setData("longitude", String(next.lng));
+			form.clearErrors("latitude", "longitude");
+		},
+	};
+
 	return (
 		<div className="row g-3">
 			<div className="col-12">
-				{googleApiKey ? (
+				{CustomMap ? (
+					<CustomMap {...mapProps} />
+				) : googleApiKey ? (
 					<APIProvider apiKey={googleApiKey} libraries={["places"]}>
-						<LocationMap
-							defaultCenter={defaultCenter}
-							exifLocation={hasImages ? exifLocation : undefined}
-							mapId={googleMapId}
-							marker={marker}
-							onLocationChange={(next) => {
-								form.setData("latitude", String(next.lat));
-								form.setData("longitude", String(next.lng));
-								form.clearErrors("latitude", "longitude");
-							}}
-						/>
+						<LocationMap {...mapProps} />
 					</APIProvider>
 				) : (
 					<div className="alert alert-warning mb-0">
