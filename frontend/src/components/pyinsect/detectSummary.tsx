@@ -5,12 +5,10 @@ import type { DetectResult } from "./types";
 interface DetectSummaryProps {
 	/** Outcome of the Detect steps. */
 	result: DetectResult;
-	/** Classes of Pyinsect's look. */
-	theme: string;
 }
 
 /** Explains what the AI found, above the pre-filled identification fields. */
-export default function DetectSummary({ result, theme }: DetectSummaryProps) {
+export default function DetectSummary({ result }: DetectSummaryProps) {
 	const finding = getMainFinding(result.photos);
 	const checkedPhotos = result.photos.filter(
 		(photo) => photo.aiGenerated || photo.identification,
@@ -24,10 +22,7 @@ export default function DetectSummary({ result, theme }: DetectSummaryProps) {
 	}
 
 	return (
-		<section
-			className={`${theme} pyinsect-summary mb-3`}
-			data-testid="pyinsect-summary"
-		>
+		<section className="pyinsect-summary mb-3" data-testid="pyinsect-summary">
 			<h3 className={`h5 mb-1 ${finding?.invasive ? "invasive-heading" : ""}`}>
 				{heading}
 			</h3>

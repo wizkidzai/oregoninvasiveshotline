@@ -1,6 +1,7 @@
 /* Pyinsect's look, adapted from assets/site.css in github.com/wizkidzai/pyinsect. */
 .pyinsect {
 	--ink: #15241b;
+	--ink-rgb: 21, 36, 27;
 	--muted: #4d5d53;
 	--accent: #2f6b45;
 	--accent-soft: rgba(47, 107, 69, 0.14);
@@ -57,6 +58,7 @@
 @media (prefers-color-scheme: dark) {
 	.pyinsect {
 		--ink: #e8efe9;
+		--ink-rgb: 232, 239, 233;
 		--muted: #a3b2a8;
 		--accent: #86d3a1;
 		--accent-soft: rgba(134, 211, 161, 0.16);
@@ -106,6 +108,7 @@
 /* From 8 PM to 6 AM, even when the device is not in dark mode. */
 .pyinsect-night {
 	--ink: #e8efe9;
+	--ink-rgb: 232, 239, 233;
 	--muted: #b4c2d6;
 	--accent: #86d3a1;
 	--accent-soft: rgba(134, 211, 161, 0.16);
@@ -183,7 +186,8 @@
 
 	.alert-warning,
 	.glass-panel,
-	.ai-status {
+	.ai-status,
+	.pyinsect-summary {
 		border: 1px solid var(--glass-edge);
 		background: var(--glass);
 		box-shadow: var(--glass-shadow), var(--glass-shine);
@@ -762,6 +766,93 @@
 
 	.invasive-heading {
 		color: var(--alert);
+	}
+}
+
+/* Bootstrap parts of the report form, which follows the Detect steps. */
+.pyinsect {
+	--bs-body-color: var(--ink);
+	--bs-body-color-rgb: var(--ink-rgb);
+	--bs-emphasis-color: var(--ink);
+	--bs-secondary-color: var(--muted);
+	--bs-body-bg: var(--glass-strong);
+	--bs-border-color: color-mix(in srgb, var(--muted) 40%, transparent);
+	--bs-form-valid-color: var(--accent);
+	--bs-form-valid-border-color: var(--accent);
+	--bs-form-invalid-color: var(--alert);
+	--bs-form-invalid-border-color: var(--alert);
+
+	.form-control:focus,
+	.form-check-input:focus {
+		border-color: var(--accent);
+		box-shadow: 0 0 0 0.25rem var(--accent-soft);
+	}
+
+	.form-check-input:checked {
+		border-color: #2f6b45;
+		background-color: #2f6b45;
+	}
+
+	.progress {
+		--bs-progress-bg: var(--accent-soft);
+		--bs-progress-bar-bg: var(--accent);
+	}
+
+	.btn-primary,
+	.btn-secondary,
+	.btn-outline-secondary {
+		--bs-btn-color: var(--ink);
+		--bs-btn-bg: var(--glass-strong);
+		--bs-btn-border-color: var(--glass-edge);
+		--bs-btn-hover-color: var(--accent);
+		--bs-btn-hover-bg: var(--accent-soft);
+		--bs-btn-hover-border-color: var(--accent);
+		--bs-btn-active-color: var(--accent);
+		--bs-btn-active-bg: var(--accent-soft);
+		--bs-btn-active-border-color: var(--accent);
+		--bs-btn-disabled-color: var(--muted);
+		--bs-btn-disabled-bg: var(--glass);
+		--bs-btn-disabled-border-color: var(--glass-edge);
+	}
+
+	/* The main action and the chosen location mode. */
+	.btn-primary,
+	.btn-secondary[aria-pressed="true"] {
+		--bs-btn-color: var(--on-accent);
+		--bs-btn-bg: var(--accent);
+		--bs-btn-border-color: var(--accent);
+		--bs-btn-hover-color: var(--on-accent);
+		--bs-btn-hover-bg: color-mix(in srgb, var(--accent) 85%, var(--ink));
+		--bs-btn-active-color: var(--on-accent);
+		--bs-btn-active-bg: var(--accent);
+		--bs-btn-disabled-color: var(--on-accent);
+		--bs-btn-disabled-bg: var(--accent);
+		--bs-btn-disabled-border-color: var(--accent);
+	}
+
+	.list-group {
+		--bs-list-group-color: var(--ink);
+		--bs-list-group-bg: var(--glass-strong);
+		--bs-list-group-action-color: var(--ink);
+		--bs-list-group-action-hover-color: var(--ink);
+		--bs-list-group-action-hover-bg: var(--accent-soft);
+		--bs-list-group-action-active-color: var(--ink);
+		--bs-list-group-action-active-bg: var(--accent-soft);
+	}
+
+	/* Header of the species identifiers panel. */
+	button.rounded.border {
+		background: var(--tile);
+		color: var(--ink);
+	}
+
+	/* The map's controls stay white, so their links keep Leaflet's colors. */
+	.leaflet-control-attribution a {
+		color: #0078a8;
+	}
+
+	.leaflet-bar a {
+		color: #000;
 	}
 }
 

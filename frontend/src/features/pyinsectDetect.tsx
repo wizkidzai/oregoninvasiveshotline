@@ -31,14 +31,14 @@ export default function PyinsectDetect({
 	const [theme] = useState(getPyinsectTheme);
 
 	return (
-		<ReportPage activeTab="pyinsect" cardClassName={result ? undefined : theme}>
+		<ReportPage activeTab="pyinsect" cardClassName={theme}>
 			<AiWarning />
 			{result ? (
 				<WizardForm
 					{...wizardProps}
 					initialStep={identificationStep}
 					initialData={getWizardData(result, wizardProps.categories)}
-					identificationNotice={<DetectSummary result={result} theme={theme} />}
+					identificationNotice={<DetectSummary result={result} />}
 					customMap={OpenStreetLocationMap}
 				/>
 			) : (
