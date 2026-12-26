@@ -280,6 +280,8 @@ SECURE_CSP = {
     "img-src": [CSP.SELF, "blob:", "data:", "https:"],
     "font-src": [CSP.SELF, "https://cdn.jsdelivr.net", "https://fonts.googleapis.com", "https://fonts.gstatic.com"],
     "connect-src": [CSP.SELF, "https://cdn.jsdelivr.net", "https://maps.googleapis.com", "https://places.googleapis.com", "https://www.gstatic.com", "data:"],
+    # The Play page shows the Innvadex game (a free bug game made by the Wiz Kidz team) in a frame
+    "frame-src": [CSP.SELF, "https://wizkidzai.github.io"],
     "object-src": [CSP.NONE],
     "base-uri": [CSP.SELF],
     "form-action": [CSP.SELF],

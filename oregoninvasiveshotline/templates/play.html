@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Play Innvadex | Oregon Invasives Hotline{% endblock %}
+
+{% block content %}
+{% comment %} The game runs on the Wiz Kidz website. "?embed=1" shows just the game, without its own menu bar and logos. "allow" lets its camera and location work after the player says yes. {% endcomment %}
+<iframe
+    src="https://wizkidzai.github.io/pyinsect/?embed=1#game"
+    title="Innvadex game"
+    allow="camera; geolocation; fullscreen"
+    loading="lazy"
+    class="w-100 border rounded mb-4"
+    style="height: 85vh; min-height: 560px;"></iframe>
+{% endblock %}
